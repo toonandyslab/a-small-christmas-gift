@@ -1,8 +1,6 @@
-# 🎈 Blank app template
+# 🎄 Piccolo regalo di Natale
 
-A simple Streamlit app template for you to modify!
-
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+Biglietto di Natale interattivo realizzato con Streamlit.
 
 ### How to run it on your own machine
 
@@ -23,3 +21,5 @@ $ curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
    $ uv run streamlit run streamlit_app.py
    ```
+
+Streamlit Community Cloud deve usare `streamlit_app.py` come file principale.
