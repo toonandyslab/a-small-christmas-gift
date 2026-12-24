@@ -9,12 +9,14 @@ from streamlit.components.v1 import html as render_html
 # ============================================================
 # PERSONALIZZA QUI: messaggio, firma e musica
 # ============================================================
-TITOLO = "Buon Natale"
-DESTINATARIO = "A te,"
-MESSAGGIO = """Che la luce di questa piccola candela ti ricordi che, anche nelle notti più buie, c'è sempre qualcosa di bello da custodire.
-
-Ti auguro un Natale pieno di serenità, affetto e piccoli momenti felici."""
-FIRMA = "Con affetto, Daniele"
+TITOLO = "Hai appena ricevuto un regalino!"
+DESTINATARIO = "A mamma e papà,"
+MESSAGGIO = """Quest'anno è quasi volto al termine, e stanotte ci ritroviamo tutti insieme sotto l'albero di Natale. Quest'anno è stato davvero difficile per voi, e vorrei che oggi più di tutti gli altri giorni, poteste sentire una carezza, un abbraccio caldo e affettuoso che vi restituisca forza e che vi faccia sentire amati. Perché voi lo meritate, anche se a volte pensate che non sia così. Più che un regalo materiale
+quest'anno, ho pensato che doveste vivere un'esperienza tranquilla insieme. E così ho pensato a qualcosa che ha reso molto felice me, e che ho trovato molto romantico. Vedete la candelina sopra la letterina? Ecco...
+Io vorrei regalarvi un piccolo concerto al lume di candela, in cui violini, violoncelli e viole possano portarvi lontano, nel regno della fantasia, solo voi due. Un piccolo posto felice dove rifugiarvi per un'oretta, in mezzo a tanta frenesia.
+Cercate "Candlelight" su Google, e aprite il sito di Fiver. Poi scegliete il concerto che vi piacerebbe di più vedere ed al resto penso tutto io. Ho anche preparato un piccolo pacchetto starter con tutto il necessario per quando andrete (ma è una sorpresa!!)
+Tanti auguri di Buon Natale!!!! Anche se sono sempre in giro, nel mio cuore c'è sempre posto per voi, e questo non dovete mai metterlo in dubbio nè dimenticarlo..."""
+FIRMA = "Con affetto, il vostro Andy"
 MUSICA = "🎅 Happy Xmas (War Is Over) - John Lennon 1971.mp3"
 VOLUME = 0.45  # Da 0.0 a 1.0
 # ============================================================
