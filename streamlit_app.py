@@ -211,6 +211,152 @@ replay.addEventListener('click',()=>{
  second.classList.remove('show','lit','reveal');second.setAttribute('aria-hidden','true');second.inert=true;letter.setAttribute('aria-hidden','true');replay.hidden=true;second.scrollTop=0;
  gift.classList.remove('open');gift.disabled=false;first.classList.remove('fade');first.setAttribute('aria-hidden','false');first.inert=false;gift.focus({preventScroll:true});
 });
+
+// ==================================================
+// FUOCHI D'ARTIFICIO
+// ==================================================
+
+(() => {
+    const pulsante = document.createElement('button');
+    pulsante.textContent = "✦ Accendi i fuochi d'artificio ✦";
+
+    Object.assign(pulsante.style, {
+        display: 'block',
+        margin: '25px auto 5px',
+        padding: '12px 20px',
+        background: '#714733',
+        color: '#fff1cf',
+        border: '1px solid #aa844b',
+        borderRadius: '5px',
+        fontFamily: 'Georgia, serif',
+        fontSize: '15px',
+        cursor: 'pointer'
+    });
+
+    document.getElementById('letter').appendChild(pulsante);
+
+    const canvas = document.createElement('canvas');
+
+    Object.assign(canvas.style, {
+        position: 'absolute',
+        inset: '0',
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: '8'
+    });
+
+    document.getElementById('stage').appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+
+    function ridimensiona() {
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+    }
+
+    ridimensiona();
+    window.addEventListener('resize', ridimensiona);
+
+    let particelle = [];
+    let animazione = false;
+    let timerFuochi = [];
+
+    const colori = [
+        '#FFD700',
+        '#FF4444',
+        '#66CCFF',
+        '#FF66CC',
+        '#66FF99',
+        '#FFFFFF',
+        '#BB88FF'
+    ];
+
+    function esplosione() {
+        const x = canvas.width * (0.1 + Math.random() * 0.8);
+        const y = canvas.height * (0.1 + Math.random() * 0.45);
+        const colore = colori[Math.floor(Math.random() * colori.length)];
+
+        for (let i = 0; i < 90; i++) {
+            const angolo = Math.random() * Math.PI * 2;
+            const velocita = 1 + Math.random() * 5;
+
+            particelle.push({
+                x: x,
+                y: y,
+                vx: Math.cos(angolo) * velocita,
+                vy: Math.sin(angolo) * velocita,
+                colore: colore,
+                vita: 1,
+                decadimento: 0.008 + Math.random() * 0.012
+            });
+        }
+
+        if (particelle.length > 2400) {
+            particelle = particelle.slice(-2400);
+        }
+
+        if (!animazione) {
+            animazione = true;
+            disegna();
+        }
+    }
+
+    function disegna() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particelle.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.035;
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.vita -= p.decadimento;
+
+            ctx.globalAlpha = Math.max(0, p.vita);
+            ctx.fillStyle = p.colore;
+            ctx.shadowColor = p.colore;
+            ctx.shadowBlur = 7;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        particelle = particelle.filter(p => p.vita > 0);
+
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+
+        if (particelle.length > 0) {
+            requestAnimationFrame(disegna);
+        } else {
+            animazione = false;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    pulsante.addEventListener('click', () => {
+        const numero = 5 + Math.floor(Math.random() * 4);
+
+        for (let i = 0; i < numero; i++) {
+            const timer = setTimeout(() => {
+                timerFuochi = timerFuochi.filter(t => t !== timer);
+                esplosione();
+            }, i * 350);
+
+            timerFuochi.push(timer);
+        }
+    });
+
+    document.getElementById('replay').addEventListener('click', () => {
+        timerFuochi.forEach(clearTimeout);
+        timerFuochi = [];
+        particelle = [];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+})();
+
 </script>
 </body></html>'''
 
