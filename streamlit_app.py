@@ -123,7 +123,7 @@ h1 {font-weight:normal;font-size:clamp(26px,5.5vw,47px);letter-spacing:.025em;ma
 <main id="stage">
 <section id="first" class="scene" aria-label="Il regalo di Natale">
 <div id="snow" aria-hidden="true"></div>
-<div class="intro"><p class="eyebrow">24 dicembre</p><h1>Un piccolo regalo per te</h1></div>
+<div class="intro"><p class="eyebrow">25 dicembre</p><h1>Un piccolo regalino per te!</h1></div>
 <div class="tree-wrap" aria-hidden="true">
 <svg class="tree" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
 <defs>
